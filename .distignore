@@ -15,7 +15,6 @@ Thumbs.db
 .editorconfig
 .gitattributes
 .gitignore
-behat.yml
 CODEOWNERS
 composer.json
 composer.lock
