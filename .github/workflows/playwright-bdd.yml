@@ -32,9 +32,18 @@ jobs:
           IGNORE_FILE: .github/playwright-ignore.txt
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           if [ "$EVENT_NAME" != 'pull_request' ]; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Dependabot runs get Dependabot's own secret store, not this repo's, so
+          # the Terminus and SSH steps would fail. Its composer bumps only touch dev
+          # tooling, which lint-test.yml covers.
+          if [ "$PR_AUTHOR" = 'dependabot[bot]' ]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'Dependabot PR: repository secrets are unavailable, skipping.'
             exit 0
           fi
           IGNORED="^($(grep -vE '^\s*(#|$)' "$IGNORE_FILE" | paste -sd '|' -))$"
