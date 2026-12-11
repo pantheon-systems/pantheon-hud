@@ -52,6 +52,9 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         channel: 'chrome',
         viewport: { width: 1920, height: 1080 },
+        // A trace records the value passed to fill(), i.e. the admin password,
+        // and CI uploads test-results/ and playwright-report/ as artifacts.
+        trace: 'off',
       },
     },
     {
