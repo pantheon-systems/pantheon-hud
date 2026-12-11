@@ -133,7 +133,7 @@ class Toolbar {
 		}
 
 		if ( $site_id && $env ) {
-			$dashboard_link = sprintf( 'https://dashboard.pantheon.io/sites/%s#%s/code', $site_id, $env );
+			$dashboard_link = sprintf( 'https://dashboard.pantheon.io/site-redirect/%s/environment/%s/', $site_id, $env );
 			$markup[]       = sprintf( '<li id="wp-admin-bar-pantheon-hud-dashboard-link"><a class="ab-item" href="%s" target="_blank">Visit Pantheon Dashboard</a></li>', $dashboard_link );
 		}
 
