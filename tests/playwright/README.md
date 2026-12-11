@@ -29,16 +29,21 @@ and exports `WP_URL`; `bin/e2e-cleanup.sh` deletes it.
 
 ## Updating cms-bdd
 
-`package.json` pins an exact commit and Dependabot does not raise PRs for git dependencies, so
-this is manual:
+`package.json` pins a cms-bdd release tag (not a branch or bare commit). cms-bdd is not published
+to a registry and Dependabot does not raise PRs for git dependencies, so bumping is manual:
 
 ```bash
-npm install "cms-bdd@git+https://github.com/pantheon-systems/cms-bdd.git#<sha>"
+npm install "cms-bdd@git+https://github.com/pantheon-systems/cms-bdd.git#<release-tag>"
 ```
 
-Use that explicit URL, not the `github:owner/repo` shorthand: npm rewrites the shorthand to
-`git+ssh://` in the lockfile, which makes every install authenticate over SSH.
+Use that explicit URL, not the `github:owner/repo` shorthand. npm can still write the
+`resolved` entry in `package-lock.json` as `git+ssh://`, which makes every install authenticate
+over SSH. Change it back to `git+https://` by hand before committing.
 
-Commit `package.json` and `package-lock.json` together. Keep `@playwright/test`, `playwright`
-and `playwright-bdd` on their exact pinned versions and move them together; they are peer
-dependencies of cms-bdd, so they are declared here.
+Commit `package.json` and `package-lock.json` together.
+
+`@playwright/test`, `playwright` and `playwright-bdd` are peer dependencies of cms-bdd. They stay
+declared here because the config and steps import them directly, but their ranges mirror cms-bdd's
+(`^1.60.0` and `^9.0.0`); when a cms-bdd release raises a peer range, raise the matching range here.
+`allure-playwright` is also a peer, but nothing in this repo imports it, so npm installs it
+automatically.

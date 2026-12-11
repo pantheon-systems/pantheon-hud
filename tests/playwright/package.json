@@ -11,15 +11,14 @@
     "test:report": "playwright show-report"
   },
   "dependencies": {
-    "cms-bdd": "git+https://github.com/pantheon-systems/cms-bdd.git#f65ae86a1fdcd1a34f439ac64d31bd5399aa3e65",
+    "cms-bdd": "git+https://github.com/pantheon-systems/cms-bdd.git#1.0.2",
     "dotenv": "^17.4.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.60.0",
+    "@playwright/test": "^1.60.0",
     "@types/node": "^26.5.1",
-    "allure-playwright": "3.10.2",
-    "playwright": "1.60.0",
-    "playwright-bdd": "9.2.1",
+    "playwright": "^1.60.0",
+    "playwright-bdd": "^9.0.0",
     "typescript": "^5.9.0"
   },
   "overrides": {
