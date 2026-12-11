@@ -30,13 +30,15 @@ jobs:
         id: filter
         env:
           IGNORE_FILE: .github/playwright-ignore.txt
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if [ "${{ github.event_name }}" != 'pull_request' ]; then
+          if [ "$EVENT_NAME" != 'pull_request' ]; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           IGNORED="^($(grep -vE '^\s*(#|$)' "$IGNORE_FILE" | paste -sd '|' -))$"
-          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
           # No diff means something is off; run rather than hide a real change.
           if [ -z "$changed" ] || printf '%s\n' "$changed" | grep -qvE "$IGNORED"; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
