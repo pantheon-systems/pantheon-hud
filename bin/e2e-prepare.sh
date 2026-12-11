@@ -23,10 +23,11 @@ set -ex
 
 ###
 # Cleanup old CI multidev environments to avoid hitting the limit.
-# Keep the 2 most recent and delete the rest.
+# Keep the 2 most recent and delete the rest. Sort on the run number numerically:
+# a text sort ranks ci-99 above ci-100 and would delete the newest environments.
 ###
 echo "Cleaning up old CI multidev environments..."
-terminus multidev:list "$TERMINUS_SITE" --format=list --field=id 2>/dev/null | grep "^ci-" | sort -r | tail -n +3 | while read -r env; do
+terminus multidev:list "$TERMINUS_SITE" --format=list --field=id 2>/dev/null | grep "^ci-" | sort -t- -k2,2nr | tail -n +3 | while read -r env; do
   echo "Deleting old environment: $env"
   terminus multidev:delete "$TERMINUS_SITE.$env" --delete-branch --yes || echo "Failed to delete $env, continuing..."
 done
