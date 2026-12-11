@@ -22,13 +22,13 @@ You may notice there are three sets of tests running:
 
 * [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer) to detect violations of [Pantheon WP Coding Standards](https://github.com/pantheon-systems/Pantheon-WP-Coding-Standards).
 * [PHPUnit](https://phpunit.de/) test suite.
-* [Behat](http://behat.org/) test suite against a Pantheon site, to ensure the plugin's compatibility with the Pantheon platform.
+* [Playwright BDD](https://github.com/pantheon-systems/cms-bdd) test suite against a Pantheon multidev, to ensure the plugin's compatibility with the Pantheon platform.
 
 These test suites can be run locally, with a varying amount of setup.
 
 PHPUnit requires the [WordPress PHPUnit test suite](https://make.wordpress.org/core/handbook/testing/automated-testing/phpunit/), and access to a database with name `wordpress_test`. If you haven't already configured the test suite locally, you can run `bash bin/install-wp-tests.sh wordpress_test root '' localhost`.
 
-Behat requires a Pantheon site. Once you've created the site, you'll need [install Terminus](https://github.com/pantheon-systems/terminus#installation), and set the `TERMINUS_TOKEN`, `TERMINUS_SITE`, and `TERMINUS_ENV` environment variables. Then, you can run `./bin/behat-prepare.sh` to prepare the site for the test suite.
+The Playwright suite runs against a Pantheon multidev with the plugin deployed. In CI, `bin/e2e-prepare.sh` creates the multidev and deploys the plugin, and `bin/e2e-cleanup.sh` deletes it. To run it locally, see [tests/playwright/README.md](tests/playwright/README.md).
 
 Note that dependencies are installed via Composer and the `vendor` directory is not committed to the repository. You will need to run `composer install` locally for the plugin to function. You can read more about Composer [here](https://getcomposer.org)
 
