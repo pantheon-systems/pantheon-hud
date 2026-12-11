@@ -71,7 +71,7 @@ jobs:
           node-version: '20'
 
       - name: Install Terminus
-        uses: pantheon-systems/terminus-github-actions@b0a005d0e886678b25cb6cd7833cf8d8cf779900 # v1.2.9
+        uses: pantheon-systems/terminus-github-actions@26fc7c754c80fd1c9fe2d6d3ae77528a15033b6f # v1.2.13
         with:
           pantheon-machine-token: ${{ secrets.TERMINUS_TOKEN }}
 
@@ -96,7 +96,7 @@ jobs:
 
       - name: Validate WordPress 'Tested Up To' version
         if: github.event_name == 'pull_request'
-        uses: jazzsequence/action-validate-plugin-version@6b8b403af6e9eefde9c36c0d342b717d5952b518 # v2.0.1
+        uses: jazzsequence/action-validate-plugin-version@69cc8e8c25e5a4df2cfeac602c4739211df0b986 # v2.0.4
         with:
           branch: ${{ github.head_ref }}
           dry-run: 'true'

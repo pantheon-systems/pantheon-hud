@@ -2,7 +2,7 @@
 **Contributors:** [getpantheon](https://profiles.wordpress.org/getpantheon/), [danielbachhuber](https://profiles.wordpress.org/danielbachhuber/), [jspellman](https://profiles.wordpress.org/jspellman/), [jazzs3quence](https://profiles.wordpress.org/jazzs3quence), [pwtyler](https://profiles.wordpress.org/pwtyler), [metasim](https://profiles.wordpress.org/metasim/)  
 **Tags:** Pantheon, hosting, environment-indicator  
 **Requires at least:** 4.9  
-**Tested up to:** 6.9  
+**Tested up to:** 7.2  
 **Requires PHP:** 7.4  
 **Stable tag:** 0.4.6-dev  
 **License:** GPLv2 or later  
@@ -53,6 +53,7 @@ By default, the Pantheon HUD shows dev, test and live. You can modify these valu
 ## Changelog ##
 ### 0.4.6-dev ###
 * Supports PHP 8.5 [[#219](https://github.com/pantheon-systems/pantheon-hud/pull/219)]
+* Points the "Visit Pantheon Dashboard" link at the new dashboard's site redirect route [[#278](https://github.com/pantheon-systems/pantheon-hud/pull/278)]
 
 ### 0.4.5 ###
 * Supports PHP 8.4 [[#153](https://github.com/pantheon-systems/pantheon-hud/pull/153/)]
