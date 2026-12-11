@@ -92,21 +92,17 @@ git push
 terminus workflow:wait "$SITE_ENV" --max=300
 
 ###
-# Update WordPress core to ensure PHP 8.2 compatibility
-###
-echo "Updating WordPress core to latest version..."
-terminus wp "$SITE_ENV" -- core update --force || echo "WordPress core update failed, continuing..."
-
-###
 # Set up WordPress, theme, and plugins for the test run
 ###
 
 # Retry WP core install as the environment may take a moment to be ready.
-# Silence output so as not to show the password.
+# No xtrace, so the password is not echoed; the output is captured and printed
+# with the password redacted, so a failure says why.
 max_attempts=5
 attempt_num=1
 set +x
-until terminus wp "$SITE_ENV" -- core install --title="$TERMINUS_ENV-$TERMINUS_SITE" --url="$PANTHEON_SITE_URL" --admin_user="$WORDPRESS_ADMIN_USERNAME" --admin_email=pantheon-hud@getpantheon.com --admin_password="$WORDPRESS_ADMIN_PASSWORD" &>/dev/null; do
+until install_output=$(terminus wp "$SITE_ENV" -- core install --title="$TERMINUS_ENV-$TERMINUS_SITE" --url="$PANTHEON_SITE_URL" --admin_user="$WORDPRESS_ADMIN_USERNAME" --admin_email=pantheon-hud@getpantheon.com --admin_password="$WORDPRESS_ADMIN_PASSWORD" 2>&1); do
+  echo "${install_output//"$WORDPRESS_ADMIN_PASSWORD"/***}" | tail -n 15
   if [ $attempt_num -eq $max_attempts ]; then
     echo "WP core install failed after $max_attempts attempts."
     exit 1
