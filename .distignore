@@ -19,9 +19,6 @@ CODEOWNERS
 composer.json
 composer.lock
 CONTRIBUTING.md
-Gruntfile.js
-package-lock.json
-package.json
 phpcs.xml.dist
 phpunit.xml.dist
 README.md
