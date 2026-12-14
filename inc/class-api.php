@@ -175,7 +175,7 @@ class API {
 			return json_decode( $body, true );
 
 			// For those developing locally who know what they're doing.
-		} elseif ( $pem_file || ( defined( 'PANTHEON_HUD_PHPUNIT_RUNNING' ) && PANTHEON_HUD_PHPUNIT_RUNNING ) ) {
+		} elseif ( ( $pem_file && empty( $_ENV['PANTHEON_ENVIRONMENT'] ) ) || ( defined( 'PANTHEON_HUD_PHPUNIT_RUNNING' ) && PANTHEON_HUD_PHPUNIT_RUNNING ) ) {
 			$require_curl = function () {
 				return [ 'curl' ];
 			};
